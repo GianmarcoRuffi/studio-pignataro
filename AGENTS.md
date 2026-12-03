@@ -75,8 +75,8 @@ dati correnti. Non usare `npm audit fix --force` senza verificarne le versioni.
 
 ## Ultimo aggiornamento
 
-2026-12-03: istruzioni specialistiche spostate in `PROJECT_CONTEXT.md` e
-documenti SEO e review chiariti come risultati storici.
+2026-12-03: aggiornato il titolo SEO italiano della homepage a «Studio
+Architetto Gianluca Pignataro», anche per le condivisioni social.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
