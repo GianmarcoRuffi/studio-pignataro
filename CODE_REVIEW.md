@@ -1,5 +1,6 @@
 # Code review — 16 novembre 2026
 
+Fotografia storica del 16 novembre 2026, non verifica dello stato attuale.
 Review mirata a correttezza, prestazioni e manutenibilità. Sono stati riprodotti
 quattro difetti, corretti senza cambiare contenuti, URL o dipendenze.
 

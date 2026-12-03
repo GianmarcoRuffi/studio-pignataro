@@ -29,9 +29,10 @@ Risultati del primo audit e azioni editoriali: [SEO-AUDIT.md](SEO-AUDIT.md).
    ricerche sul nome, accessi ai progetti e pubblicazioni, immagini e copertura.
    Annotare data del rilascio, correzioni editoriali e stagionalità.
 
-Gli account non sono stati collegati o modificati da questo intervento. La
-raccolta della baseline e gli esiti di indicizzazione restano da completare con
-accessi verificati; ranking, rich result e indicizzazione non sono garantiti.
+Al 16 novembre 2026 gli account non erano stati collegati o modificati e la
+baseline e gli esiti di indicizzazione restavano da completare con accessi
+verificati. Controllare lo stato attuale prima di ripetere le attività; ranking,
+rich result e indicizzazione non sono garantiti.
 
 ## Mappa query e contenuti
 

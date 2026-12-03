@@ -11,7 +11,7 @@ Crawl HTTP della sitemap e dell'HTML iniziale su produzione e build locale,
 con lo script ripetibile `scripts/audit-seo.py`. Le segnalazioni riguardano
 la risposta iniziale, non l'indicizzazione effettiva nel motore.
 
-| Controllo                              | Produzione attuale   | Build locale SEO             |
+| Controllo                              | Produzione al 15/11  | Build locale SEO             |
 | -------------------------------------- | -------------------- | ---------------------------- |
 | URL verificati                         | 42                   | 42                           |
 | Errori HTTP sulle pagine               | 0                    | 0                            |
@@ -20,7 +20,7 @@ la risposta iniziale, non l'indicizzazione effettiva nel motore.
 | JSON-LD nell'HTML iniziale             | assente su 42 pagine | presente su 42 pagine        |
 | Immagini dichiarate nella sitemap      | 0                    | 163 distinte, tutte HTTP 200 |
 
-La produzione non include ancora le modifiche locali. L'assenza di JSON-LD
+Alla data dell’audit la produzione non includeva le modifiche locali. L'assenza di JSON-LD
 iniziale non prova un errore di indicizzazione: Google può eseguire JavaScript.
 I controlli non sostituiscono Ispezione URL di Search Console.
 
@@ -123,6 +123,5 @@ Per Lighthouse usare una versione fissata e un Chrome disponibile sul computer:
 npx --yes lighthouse@13.6.0 https://archpignataro.it/ --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/lighthouse-home.json
 ```
 
-In questa sessione i report JSON completi e i log sono in
-`/tmp/studio-seo-audit/`. La sintesi in questo documento resta nel repository;
-i report temporanei non vengono versionati.
+I report temporanei di quella sessione non sono versionati e potrebbero non
+essere più disponibili. La sintesi resta in questo documento.
