@@ -69,8 +69,8 @@ segnalava problemi in produzione ma vulnerabilità transitive dev: ripeti
 
 ## Ultimo aggiornamento
 
-2026-12-12: compattate le istruzioni senza modificare i requisiti di progetto;
-il titolo SEO homepage resta «Studio Architetto Gianluca Pignataro».
+2026-12-12: aggiornato `package-lock.json` con `npm update` e riallineato con
+`npm install`; verificati lint, tipi, formattazione, build e 91 test E2E.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
