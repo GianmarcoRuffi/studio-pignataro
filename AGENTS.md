@@ -2,81 +2,75 @@
 
 ## Manutenzione obbligatoria
 
-Leggi questo file prima di intervenire. A ogni modifica del progetto, aggiorna
-`AGENTS.md` nello stesso intervento: allinea le indicazioni oppure registra
-l'intervento in «Ultimo aggiornamento». Elimina le informazioni superate; evita
-un changelog cumulativo. Mantieni allineato anche `PROJECT_CONTEXT.md` quando
-cambiano i comportamenti descritti.
+Leggi questo file prima di intervenire. Ogni modifica deve aggiornare anche
+`AGENTS.md`: allinea le indicazioni oppure registra l'intervento in «Ultimo
+aggiornamento». Elimina il superato, evita changelog cumulativi e aggiorna
+`PROJECT_CONTEXT.md` se cambiano i comportamenti.
 
 ## Architettura e contenuti
 
 Portfolio italiano dello Studio Architetto Gianluca Pignataro: Next.js 16 App
-Router, React 19.3, TypeScript, Sass e Tailwind CSS 4, con contenuti locali.
+Router, React 19.3, TypeScript, Sass, Tailwind CSS 4, contenuti locali.
 
-- Prima di modificare interfaccia, contenuti, localizzazione, immagini,
-  caricamento, consenso o navigazione, leggi le sezioni pertinenti di
-  `PROJECT_CONTEXT.md`: contiene i requisiti visivi e di comportamento da
-  preservare, comprese lightbox, accessibilità, splash e consenso.
-- `src/data/projectsData.ts` alimenta slider, elenco e dettagli
-  `/projects/[slug]`, metadati e `generateStaticParams`. Mantieni gli slug
-  esistenti, sensibili alle maiuscole; `invisible` filtra l'elenco ma non
-  impedisce la generazione del dettaglio.
-- Testi UI, editoriali, accessibili e SEO sono in `src/locales/it.json` ed
-  `en.json`, con stessa struttura e segnaposto nominati. Gli URL italiani
-  restano invariati, gli inglesi usano `/en`: conserva la lingua nei link e
-  nelle alternanze SEO. `src/locales/index.ts`, `src/proxy.ts` e
-  `LocaleProvider` gestiscono lingua e percorsi; i `data.ts` sono adattatori.
-  Contatti condivisi in `src/data/contactsData.ts`, tipi in
-  `src/models/models.ts`.
-- Immagini in `public/`; `src/utils/imageUtils.ts` genera anche percorsi
-  numerati. Verifica nomi, quantità dichiarate e file. Costanti in
-  `src/constants/index.ts`, metadati in `src/utils/metadata.ts` e JSON-LD in
-  `StructuredData`.
-- Le pagine interne scorrono in `main.layout-content` con Lenis; usa
-  `src/utils/scroll.ts` e rispetta `prefers-reduced-motion`. `OptionalScripts`
-  abilita i figli solo con consenso `accepted`.
+- Prima di cambiare UI, contenuti, localizzazione, immagini, caricamento,
+  consenso o navigazione, leggi le sezioni pertinenti di `PROJECT_CONTEXT.md`;
+  preserva requisiti visivi/comportamentali, lightbox, accessibilità, splash e
+  consenso.
+- `src/data/projectsData.ts` alimenta slider, elenco, `/projects/[slug]`,
+  metadati e `generateStaticParams`: conserva gli slug case-sensitive.
+  `invisible` filtra l'elenco, non la generazione del dettaglio.
+- `src/locales/it.json` e `en.json` contengono UI, editoriale, accessibilità e
+  SEO con struttura/segnaposto identici. Mantieni URL italiani, `/en` inglese,
+  lingua nei link e alternanze SEO. Lingua/percorsi: `src/locales/index.ts`,
+  `src/proxy.ts`, `LocaleProvider`; `data.ts` sono adattatori. Condividi
+  contatti da `src/data/contactsData.ts` e tipi da `src/models/models.ts`.
+- Asset in `public/`; `src/utils/imageUtils.ts` genera percorsi numerati:
+  verifica nomi, quantità e file. Usa `src/constants/index.ts`,
+  `src/utils/metadata.ts` e `src/components/StructuredData/` per costanti,
+  metadati e JSON-LD.
+- Pagine interne: `main.layout-content` + Lenis; usa `src/utils/scroll.ts`,
+  rispetta `prefers-reduced-motion` e abilita i figli di
+  `src/components/OptionalScripts/` solo con consenso `accepted`.
 
 ## Comandi e verifiche
 
-Usa Node.js 26 LTS (`.nvmrc` e `engines.node: "26.x"`) e npm con
-`package-lock.json`. Mantieni la stessa major nel lockfile e su Vercel; non
-usare `>=26`. I tipi Node seguono la major 26; la CLI Vercel è sulla linea 65.
+Node.js 26 LTS (`.nvmrc`, `engines.node: "26.x"`), npm e `package-lock.json`:
+stessa major nel lockfile e su Vercel, mai `>=26`; tipi Node sulla major 26,
+CLI Vercel sulla linea 65.
 
-- `npm ci`; `npm run dev`; `npm run build`; `npm start`.
-- `npm run lint`; `npm run type-check`; `npm run format:check`;
+- Comandi: `npm ci`, `npm run dev`, `npm run build`, `npm start`,
+  `npm run lint`, `npm run type-check`, `npm run format:check`;
   `npm run format` riscrive i file formattabili.
-- `npm run playwright:install`; `npm run test:e2e`; test singolo:
+- E2E: `npm run playwright:install`, `npm run test:e2e` oppure
   `npm run test:e2e -- -g "homepage keeps the hero slider visible"`.
-  Playwright avvia build e server sulla porta 3100. Per modifiche solo
-  documentali verifica percorsi, comandi e formattazione.
-- `staging` genera Preview con `noindex`; `master` è Production indicizzabile.
-  Flusso, alias e deploy manuale facoltativo: `DEPLOYMENT.md`.
+  Playwright usa build/server sulla porta 3100. Per sole modifiche documentali
+  verifica percorsi, comandi e formattazione.
+- `staging` genera Preview `noindex`, `master` Production indicizzabile;
+  flusso/alias/deploy facoltativo: `DEPLOYMENT.md`.
 
 `tsconfig.json` esclude soltanto `.next/dev/types/validator.ts`, generato da
 `next dev` con import e tipi inutilizzati incompatibili con `noUnusedLocals`;
-i controlli strict e il validatore di produzione restano attivi.
+mantieni controlli strict e validatore di produzione.
 
 ## Convenzioni e riferimenti
 
-TypeScript strict vieta variabili e parametri inutilizzati. ESLint usa Next Core
-Web Vitals; Prettier impone due spazi, doppi apici, punto e virgola, LF e
-larghezza 80. Segui PascalCase, SCSS Modules e import relativi esistenti. Commit
-prevalentemente `feat:`, `fix:` e `refactor:`, in inglese.
+TypeScript strict vieta variabili/parametri inutilizzati. ESLint: Next Core Web
+Vitals; Prettier: due spazi, doppi apici, punto e virgola, LF, 80 colonne.
+Usa PascalCase, SCSS Modules e import relativi; commit inglesi, di norma
+`feat:`, `fix:` o `refactor:`.
 
-Test: `tests/e2e/review-regressions.spec.ts`, `review-loading.spec.ts`,
-`monograph.spec.ts`, `gallery-layout.spec.ts` e `mobile-lightbox.spec.ts`
-(tutti in `tests/e2e/`). `CODE_REVIEW.md` riporta una review storica;
-`SEO.md` contiene il piano SEO e `SEO-AUDIT.md` i risultati storici.
+Test E2E: `tests/e2e/{review-regressions,review-loading,monograph,gallery-layout,
+mobile-lightbox}.spec.ts`. `CODE_REVIEW.md` è storico; `SEO.md` è il piano,
+`SEO-AUDIT.md` l'audit storico.
 
-L'override di `tar` mantiene la linea 7 sulla patch 7.5.22 o successiva.
-L'audit del 16 novembre 2026 non rilevava segnalazioni in produzione e rilevava
-vulnerabilità transitive negli strumenti di sviluppo: ripetere `npm audit` per
-dati correnti. Non usare `npm audit fix --force` senza verificarne le versioni.
+Override `tar`: linea 7, patch >=7.5.22. L'audit del 16 novembre 2026 non
+segnalava problemi in produzione ma vulnerabilità transitive dev: ripeti
+`npm audit`; non usare `npm audit fix --force` senza verificare le versioni.
 
 ## Ultimo aggiornamento
 
-2026-12-03: aggiornato il titolo SEO italiano della homepage a «Studio
-Architetto Gianluca Pignataro», anche per le condivisioni social.
+2026-12-12: compattate le istruzioni senza modificare i requisiti di progetto;
+il titolo SEO homepage resta «Studio Architetto Gianluca Pignataro».
 
 <!-- BEGIN:nextjs-agent-rules -->
 
